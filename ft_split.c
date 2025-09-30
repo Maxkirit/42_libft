@@ -6,12 +6,12 @@
 /*   By: mturgeon <maxime.p.turgeon@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 11:06:27 by mturgeon          #+#    #+#             */
-/*   Updated: 2025/09/15 18:28:18 by mturgeon         ###   ########.fr       */
+/*   Updated: 2025/09/30 13:43:13 by mturgeon         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-//#include <stdio.h>
+#include <stdio.h>
 
 size_t	string_count(const char *str, char c)
 {
@@ -64,9 +64,9 @@ char	**ft_split(const char *str, char c)
 	return (result);
 }
 
-/*int main(void)
+int main(void)
 {
-    char *test = "another completely different string!";
+    char *test = "          ";
     char sep = ' ';
     size_t  n = 0;
 
@@ -85,4 +85,4 @@ char	**ft_split(const char *str, char c)
     }
     free(result);
     result = NULL; //prevents accidental use of freed memory
-}*/
+}

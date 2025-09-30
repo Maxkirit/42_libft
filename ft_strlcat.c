@@ -6,12 +6,13 @@
 /*   By: mturgeon <maxime.p.turgeon@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:12:23 by mturgeon          #+#    #+#             */
-/*   Updated: 2025/09/16 12:59:41 by mturgeon         ###   ########.fr       */
+/*   Updated: 2025/09/30 11:43:31 by mturgeon         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-
+#include <stdio.h>
+#include <bsd/string.h>
 //dst_len is calculated where it is to allow a no crash return when dstsize = 0
 size_t	ft_strlcat(char *dst, const char *src, size_t dstsize)
 {
@@ -20,10 +21,12 @@ size_t	ft_strlcat(char *dst, const char *src, size_t dstsize)
 	size_t	i;
 	size_t	j;
 
-	src_len = (size_t) ft_strlen(src);
+	src_len = ft_strlen(src);
 	if (dstsize == 0)
 		return (src_len);
-	dst_len = (size_t) ft_strlen(dst);
+	dst_len = ft_strlen(dst);
+	if (dstsize <= dst_len)
+		return (dstsize + src_len);
 	i = 0;
 	j = 0;
 	while (dst[i])
@@ -34,22 +37,25 @@ size_t	ft_strlcat(char *dst, const char *src, size_t dstsize)
 		i++;
 		j++;
 	}
-	dst[i] = '\0';
-	if (dstsize <= dst_len)
-		return (dstsize + src_len);
+	while (i < dstsize)
+		dst[i++] = '\0';
 	return (dst_len + src_len);
 }
 /*
 int main(void)
 {
-	char dest[100] = { 'a', ' ', 'b'};
-	char control[100] = { 'a', ' ', 'b'};
-	char *test = " this is a test"; //15 characters
+	char dest[100] = {0};
+	//char *dest_control;
+	//dest_control = NULL;
+	ft_memset(dest, 'r', 15);
+	printf("memset success\n");
+	printf("strlen dest: %lu\n", ft_strlen(dest));
+	//char control[100] = { 'a', ' ', 'b'};
+	char *test = "lorem ipsum"; //15 characters
 	
-	size_t myrtn = ft_strlcat(NULL, test, 0);
-	size_t stdrtn = strlcat(NULL, test, 0);
+	ft_strlcat(dest, test, 20);
+	//strlcat(dest_control, test, 5);
 
-	printf("theirs: %s, return: %lu\n  mine: %s, return: %lu\n",
-			control, stdrtn, dest, myrtn);
+	printf("mine: %s\n", dest);
 
 }*/
