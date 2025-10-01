@@ -6,7 +6,7 @@
 /*   By: mturgeon <maxime.p.turgeon@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:13:21 by mturgeon          #+#    #+#             */
-/*   Updated: 2025/09/15 17:20:11 by mturgeon         ###   ########.fr       */
+/*   Updated: 2025/10/01 09:21:20 by mturgeon         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,20 +14,22 @@
 
 char	*ft_strrchr(const char *s, int c)
 {
-	int		i;
+	size_t	i;
 	size_t	count;
+	char	temp;
 
 	i = 0;
 	count = 0;
+	temp = (char) c;
 	while (s[i])
 	{
-		if (s[i] == c)
-			count = (size_t) i;
+		if (s[i] == temp)
+			count = i;
 		i++;
 	}
-	if (c == '\0')
+	if (temp == '\0')
 		return ((char *) &s[i]);
-	if (count == 0 && s[0] != c)
+	if (count == 0 && s[0] != temp)
 		return (NULL);
 	return ((char *) &s[count]);
 }
@@ -37,6 +39,6 @@ int main(void)
 	char *test = "this is a test";
 	int c = '?';
 
-    printf("haystack: %s\n, needle: %c\n, result: %s\n",
-         test, c, ft_strrchr(test, c));
+	printf("haystack: %s\n, needle: %c\n, result: %s\n",
+		 test, c, ft_strrchr(test, c));
 }*/

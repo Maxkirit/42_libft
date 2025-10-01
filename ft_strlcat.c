@@ -6,7 +6,7 @@
 /*   By: mturgeon <maxime.p.turgeon@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:12:23 by mturgeon          #+#    #+#             */
-/*   Updated: 2025/09/30 11:43:31 by mturgeon         ###   ########.fr       */
+/*   Updated: 2025/10/01 11:15:37 by mturgeon         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,7 @@ size_t	ft_strlcat(char *dst, const char *src, size_t dstsize)
 		i++;
 		j++;
 	}
-	while (i < dstsize)
-		dst[i++] = '\0';
+	dst[i] = '\0';
 	return (dst_len + src_len);
 }
 /*

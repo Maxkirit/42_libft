@@ -6,7 +6,7 @@
 /*   By: mturgeon <maxime.p.turgeon@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 11:06:27 by mturgeon          #+#    #+#             */
-/*   Updated: 2025/09/30 13:43:13 by mturgeon         ###   ########.fr       */
+/*   Updated: 2025/10/01 08:43:37 by mturgeon         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ char	**ft_split(const char *str, char c)
 
 	if (!str)
 		return (NULL);
-	result = (char **) ft_calloc(string_count(str, c), sizeof(char *));
+	result = (char **) ft_calloc(string_count(str, c) + 1, sizeof(char *));
 	if (!result)
 		return (NULL);
 	i = 0;
@@ -63,7 +63,7 @@ char	**ft_split(const char *str, char c)
 	result[n] = NULL;
 	return (result);
 }
-
+/*
 int main(void)
 {
     char *test = "          ";
@@ -85,4 +85,4 @@ int main(void)
     }
     free(result);
     result = NULL; //prevents accidental use of freed memory
-}
+}*/

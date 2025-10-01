@@ -6,7 +6,7 @@
 #    By: mturgeon <maxime.p.turgeon@gmail.com>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/20 09:47:13 by mturgeon          #+#    #+#              #
-#    Updated: 2025/09/30 10:37:14 by mturgeon         ###   ########.fr        #
+#    Updated: 2025/10/01 08:47:18 by mturgeon         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -51,15 +51,15 @@ SRCS= ft_atoi.c \
 	ft_tolower.c \
 	ft_toupper.c \
 	
-BONUS= ft_lstiter_bonus.c \
-	ft_lstadd_back_bonus.c \
-	ft_lstadd_front_bonus.c \
-	ft_lstclear_bonus.c \
-	ft_lstdelone_bonus.c \
-	ft_lstlast_bonus.c \
-	ft_lstmap_bonus.c \
-	ft_lstnew_bonus.c \
-	ft_lstsize_bonus.c \
+BONUS= ft_lstiter.c \
+	ft_lstadd_back.c \
+	ft_lstadd_front.c \
+	ft_lstclear.c \
+	ft_lstdelone.c \
+	ft_lstlast.c \
+	ft_lstmap.c \
+	ft_lstnew.c \
+	ft_lstsize.c \
 
 INCLUDE_PATH= libft.h
 
