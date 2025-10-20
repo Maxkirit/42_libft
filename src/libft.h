@@ -6,7 +6,7 @@
 /*   By: mturgeon <maxime.p.turgeon@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 16:59:32 by mturgeon          #+#    #+#             */
-/*   Updated: 2025/09/30 10:33:07 by mturgeon         ###   ########.fr       */
+/*   Updated: 2025/10/18 14:12:36 by mturgeon         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <unistd.h>
 # include <stdlib.h>
+# include "ft_printf.h"
 
 typedef struct s_list
 {
@@ -66,4 +67,14 @@ void	ft_lstdelone(t_list *lst, void (*del)(void *));
 void	ft_lstclear(t_list **lst, void (*del)(void *));
 void	ft_lstiter(t_list *lst, void (*f)(void *));
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
+//gnl
+char	*extend_out(char *out, char *line);
+char	*output_line(char *out, char *line);
+int		endof_line(char *str);
+char	*ft_strncpy(char *dst, const char *src, size_t len);
+size_t	ft_strlen_gnl(const char *str);
+char	*my_realloc(char *ptr, size_t size);
+char	*get_next_line(int fd);
+char	*ft_strncat(char *dst, const char *src, size_t n);
+
 #endif

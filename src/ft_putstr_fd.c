@@ -6,7 +6,7 @@
 /*   By: mturgeon <maxime.p.turgeon@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 13:40:21 by mturgeon          #+#    #+#             */
-/*   Updated: 2025/09/18 18:26:43 by mturgeon         ###   ########.fr       */
+/*   Updated: 2025/10/18 21:26:09 by mturgeon         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,7 @@ void	ft_putstr_fd(char *str, int fd)
 {
 	if (!str)
 		return ;
-	while (*str)
-	{
-		ft_putchar_fd(*str, fd);
-		str++;
-	}
+	write(fd, str, ft_strlen(str));
 	return ;
 }
 
